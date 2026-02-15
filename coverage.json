@@ -1,0 +1,252 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T16:13:21.410Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 8,
+    "implemented": 7,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create the core Garage Guide UI shell with navigation and pages for: (1) Find Garages, (2) Garage Details, (3) Book Service, (4) My Bookings (or Booking Confirmation history if unauthenticated). All user-facing text must be in English.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/AppLayout.tsx",
+          "frontend/src/pages/FindGaragesPage.tsx",
+          "frontend/src/pages/GarageDetailsPage.tsx",
+          "frontend/src/pages/BookServicePage.tsx",
+          "frontend/src/pages/MyBookingsPage.tsx",
+          "frontend/src/pages/BookingConfirmationPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/AppLayout.tsx",
+          "frontend/src/pages/FindGaragesPage.tsx",
+          "frontend/src/pages/GarageDetailsPage.tsx",
+          "frontend/src/pages/BookServicePage.tsx",
+          "frontend/src/pages/MyBookingsPage.tsx",
+          "frontend/src/pages/BookingConfirmationPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement a garage discovery experience that allows users to find nearby garages based on a user-provided location (city/postcode OR latitude/longitude) and an optional search query (e.g., garage name/service). Results must show a sorted list by distance when coordinates are provided.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/FindGaragesPage.tsx",
+          "frontend/src/lib/distance.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/FindGaragesPage.tsx",
+          "frontend/src/lib/distance.ts",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Provide a Garage Details view that shows the selected garage’s key information (name, address, hours, contact details) and available services (service name, description, price and/or estimated duration), with a clear call-to-action to start a booking for that garage.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/GarageDetailsPage.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/GarageDetailsPage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Implement a service booking flow: user selects a service, provides booking details (preferred date/time, vehicle info, contact info, notes), reviews, and submits. On submit, persist the booking in the backend and show a confirmation with a booking reference.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/BookServicePage.tsx",
+          "frontend/src/pages/BookingConfirmationPage.tsx",
+          "frontend/src/lib/time.ts",
+          "frontend/src/lib/sessionBookings.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/BookServicePage.tsx",
+          "frontend/src/pages/BookingConfirmationPage.tsx",
+          "frontend/src/lib/time.ts",
+          "frontend/src/lib/sessionBookings.ts",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Add a bookings list view that lets a user see previously created bookings and their statuses (e.g., Pending/Confirmed/Cancelled). If authentication is not used, scope this list to the current session (e.g., stored booking IDs locally) and fetch booking details from the backend.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/MyBookingsPage.tsx",
+          "frontend/src/lib/sessionBookings.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/MyBookingsPage.tsx",
+          "frontend/src/lib/sessionBookings.ts",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Backend: implement data models and APIs to support garages, services, and bookings. Include a seeded set of garages/services to make the app usable immediately after deployment, and provide query methods for searching garages and retrieving garage details and bookings.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Apply a distinct, consistent visual theme for Garage Guide (colors, typography, spacing, and component styling) suitable for an automotive/service directory product; avoid blue & purple as primary brand colors.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/AppLayout.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/AppLayout.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Add static generated brand imagery and incorporate it into the UI (e.g., header/logo and a hero/empty-state illustration). Store these images in frontend/public/assets/generated and reference them directly from the frontend (do not serve images through the backend).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/garage-guide-logo.dim_512x192.png",
+          "frontend/public/assets/generated/garage-guide-hero-illustration.dim_1600x900.png",
+          "frontend/public/assets/generated/garage-guide-pin-wrench-icon.dim_256x256.png",
+          "frontend/src/components/AppLayout.tsx",
+          "frontend/src/pages/FindGaragesPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/garage-guide-logo.dim_512x192.png",
+          "frontend/public/assets/generated/garage-guide-hero-illustration.dim_1600x900.png",
+          "frontend/public/assets/generated/garage-guide-pin-wrench-icon.dim_256x256.png",
+          "frontend/src/components/AppLayout.tsx",
+          "frontend/src/pages/FindGaragesPage.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/garage-guide-hero-illustration.dim_1600x900.png",
+    "frontend/public/assets/generated/garage-guide-logo.dim_512x192.png",
+    "frontend/public/assets/generated/garage-guide-pin-wrench-icon.dim_256x256.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/AppLayout.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/distance.ts",
+    "frontend/src/lib/sessionBookings.ts",
+    "frontend/src/lib/time.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/BookServicePage.tsx",
+    "frontend/src/pages/BookingConfirmationPage.tsx",
+    "frontend/src/pages/FindGaragesPage.tsx",
+    "frontend/src/pages/GarageDetailsPage.tsx",
+    "frontend/src/pages/MyBookingsPage.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

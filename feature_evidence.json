@@ -1,0 +1,149 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-the-core-garage-guide-ui-shell-with-navigation-and-pages-for-1-find-garages-2-garage-details-3-book-service-4-my-bookings-or-booking-confirmation-history-if-unauthenticated-all-user-facing-text-must-be-in-english",
+      "featureTitle": "Create the core Garage Guide UI shell with navigation and pages for: (1) Find Garages, (2) Garage Details, (3) Book Service, (4) My Bookings (or Booking Confirmation history if unauthenticated). All user-facing text must be in English.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppLayout.tsx",
+        "frontend/src/pages/BookServicePage.tsx",
+        "frontend/src/pages/BookingConfirmationPage.tsx",
+        "frontend/src/pages/FindGaragesPage.tsx",
+        "frontend/src/pages/GarageDetailsPage.tsx",
+        "frontend/src/pages/MyBookingsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-garage-discovery-experience-that-allows-users-to-find-nearby-garages-based-on-a-user-provided-location-city-postcode-or-latitude-longitude-and-an-optional-search-query-e-g-garage-name-service-results-must-show-a-sorted-list-by-distance-when-coordinates-are-provided",
+      "featureTitle": "Implement a garage discovery experience that allows users to find nearby garages based on a user-provided location (city/postcode OR latitude/longitude) and an optional search query (e.g., garage name/service). Results must show a sorted list by distance when coordinates are provided.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/lib/distance.ts",
+        "frontend/src/pages/FindGaragesPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-a-garage-details-view-that-shows-the-selected-garage-s-key-information-name-address-hours-contact-details-and-available-services-service-name-description-price-and-or-estimated-duration-with-a-clear-call-to-action-to-start-a-booking-for-that-garage",
+      "featureTitle": "Provide a Garage Details view that shows the selected garage’s key information (name, address, hours, contact details) and available services (service name, description, price and/or estimated duration), with a clear call-to-action to start a booking for that garage.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/GarageDetailsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-service-booking-flow-user-selects-a-service-provides-booking-details-preferred-date-time-vehicle-info-contact-info-notes-reviews-and-submits-on-submit-persist-the-booking-in-the-backend-and-show-a-confirmation-with-a-booking-reference",
+      "featureTitle": "Implement a service booking flow: user selects a service, provides booking details (preferred date/time, vehicle info, contact info, notes), reviews, and submits. On submit, persist the booking in the backend and show a confirmation with a booking reference.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/lib/sessionBookings.ts",
+        "frontend/src/lib/time.ts",
+        "frontend/src/pages/BookServicePage.tsx",
+        "frontend/src/pages/BookingConfirmationPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-bookings-list-view-that-lets-a-user-see-previously-created-bookings-and-their-statuses-e-g-pending-confirmed-cancelled-if-authentication-is-not-used-scope-this-list-to-the-current-session-e-g-stored-booking-ids-locally-and-fetch-booking-details-from-the-backend",
+      "featureTitle": "Add a bookings list view that lets a user see previously created bookings and their statuses (e.g., Pending/Confirmed/Cancelled). If authentication is not used, scope this list to the current session (e.g., stored booking IDs locally) and fetch booking details from the backend.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/lib/sessionBookings.ts",
+        "frontend/src/pages/MyBookingsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-distinct-consistent-visual-theme-for-garage-guide-colors-typography-spacing-and-component-styling-suitable-for-an-automotive-service-directory-product-avoid-blue-purple-as-primary-brand-colors",
+      "featureTitle": "Apply a distinct, consistent visual theme for Garage Guide (colors, typography, spacing, and component styling) suitable for an automotive/service directory product; avoid blue & purple as primary brand colors.",
+      "files": [
+        "frontend/src/components/AppLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-static-generated-brand-imagery-and-incorporate-it-into-the-ui-e-g-header-logo-and-a-hero-empty-state-illustration-store-these-images-in-frontend-public-assets-generated-and-reference-them-directly-from-the-frontend-do-not-serve-images-through-the-backend",
+      "featureTitle": "Add static generated brand imagery and incorporate it into the UI (e.g., header/logo and a hero/empty-state illustration). Store these images in frontend/public/assets/generated and reference them directly from the frontend (do not serve images through the backend).",
+      "files": [
+        "frontend/src/components/AppLayout.tsx",
+        "frontend/src/pages/FindGaragesPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

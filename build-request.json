@@ -1,0 +1,168 @@
+{
+  "kind": "build_request",
+  "title": "Garage Guide: nearby garage discovery and service booking web app",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create the core Garage Guide UI shell with navigation and pages for: (1) Find Garages, (2) Garage Details, (3) Book Service, (4) My Bookings (or Booking Confirmation history if unauthenticated). All user-facing text must be in English.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a web app for Garage Guide which is an online platform designed to help vehicle owners locate nearby garages using GPS tracking and book services easily"
+        ]
+      },
+      "acceptanceCriteria": [
+        "App has a coherent layout with a header/nav and distinct routes/views for Find Garages, Garage Details, Book Service, and My Bookings/Booking History.",
+        "All visible labels, buttons, validation messages, and empty states are in English.",
+        "Pages are reachable via navigation and/or deep links without UI dead-ends."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a garage discovery experience that allows users to find nearby garages based on a user-provided location (city/postcode OR latitude/longitude) and an optional search query (e.g., garage name/service). Results must show a sorted list by distance when coordinates are provided.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "locate nearby garages using GPS tracking"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Find Garages page includes inputs for location (either city/postcode or lat/long) and an optional text search.",
+        "Submitting the search loads a list of garages with name, address, and distance (when coordinates are provided).",
+        "Results are sorted nearest-first when coordinates are provided; otherwise sorted alphabetically by name.",
+        "If no garages match, show an English empty state explaining that no garages were found."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Provide a Garage Details view that shows the selected garage’s key information (name, address, hours, contact details) and available services (service name, description, price and/or estimated duration), with a clear call-to-action to start a booking for that garage.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "book services easily"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking a garage from search results navigates to a Garage Details view.",
+        "Garage Details displays: name, address, opening hours, and at least one contact field (phone or email) if present.",
+        "Garage Details displays a list of services with at least service name and price OR estimated duration.",
+        "A primary action (e.g., “Book a service”) navigates into the booking flow for the selected garage."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement a service booking flow: user selects a service, provides booking details (preferred date/time, vehicle info, contact info, notes), reviews, and submits. On submit, persist the booking in the backend and show a confirmation with a booking reference.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "book services easily"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Booking form includes: selected garage, selected service, preferred date/time, vehicle details, contact details, and optional notes.",
+        "Client-side validation prevents submission with missing required fields and shows English validation messages.",
+        "Submitting creates a booking record in the backend and returns a booking reference/ID.",
+        "After submission, UI shows a confirmation screen including booking reference and summary details."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add a bookings list view that lets a user see previously created bookings and their statuses (e.g., Pending/Confirmed/Cancelled). If authentication is not used, scope this list to the current session (e.g., stored booking IDs locally) and fetch booking details from the backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "book services easily"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can open a My Bookings/Booking History page and see a list of created bookings with: booking reference, garage name, service, date/time, and status.",
+        "If there are no bookings, show an English empty state with a suggestion to book a service.",
+        "Bookings displayed match backend data (not hardcoded)."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Backend: implement data models and APIs to support garages, services, and bookings. Include a seeded set of garages/services to make the app usable immediately after deployment, and provide query methods for searching garages and retrieving garage details and bookings.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "online platform designed to help vehicle owners locate nearby garages... and book services easily"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes methods to: list/search garages (with optional query and optional user coordinates), get garage by ID (including services), create booking, get booking by ID, and list bookings (scoped appropriately).",
+        "At least 5 sample garages with realistic addresses and at least 3 services each are available without any admin setup.",
+        "Distance calculation is performed when user coordinates are provided (backend or frontend), and the returned results include distance information (or enough data to compute it)."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Apply a distinct, consistent visual theme for Garage Guide (colors, typography, spacing, and component styling) suitable for an automotive/service directory product; avoid blue & purple as primary brand colors.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI uses a consistent theme across all pages (buttons, forms, cards, headings).",
+        "Primary/brand colors are not blue/purple; theme feels automotive/service-oriented and professional.",
+        "Layout is responsive and usable on mobile and desktop."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Add static generated brand imagery and incorporate it into the UI (e.g., header/logo and a hero/empty-state illustration). Store these images in frontend/public/assets/generated and reference them directly from the frontend (do not serve images through the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated with the exact filenames specified in imageRequirements.required.",
+        "At least one generated image is visible in the app (e.g., top-left brand mark in header) and at least one is used on a landing/empty state/hero section.",
+        "No backend endpoints are added for serving images."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not implement true GPS tracking, geolocation, or map providers (no browser geolocation, no external maps/geocoding APIs). Use user-provided location input (city/postcode or coordinates) instead.",
+    "Do not use external databases or third-party backend services; persist data in the single Motoko canister actor.",
+    "Frontend immutable paths must not be modified: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui.",
+    "No WebSockets/real-time updates; bookings and search results refresh via standard requests (e.g., React Query refetch)."
+  ],
+  "nonGoals": [
+    "Turn-by-turn navigation, live location tracking, or interactive maps.",
+    "Third-party authentication providers (only Internet Identity is allowed, but not required unless explicitly added later).",
+    "Payments, invoicing, or service fulfillment workflows.",
+    "Admin portal for garage owners to manage listings (unless requested later)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Garage Guide wordmark logo in a bold, modern automotive style on transparent background (garage-guide-logo.dim_512x192.png)",
+      "Minimal flat illustration of a car near a garage/service bay, warm neutral palette, no text (garage-guide-hero-illustration.dim_1600x900.png)",
+      "Simple monochrome map-pin + wrench icon, transparent background (garage-guide-pin-wrench-icon.dim_256x256.png)"
+    ],
+    "edits": []
+  }
+}

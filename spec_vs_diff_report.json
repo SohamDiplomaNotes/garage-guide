@@ -1,0 +1,85 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T16:13:21.407Z",
+  "summary": "Core frontend shell and pages for garage search, details, booking, confirmation, and session-scoped booking history are implemented with TanStack Router + React Query. Backend canister code is started with data models, seeding, and distance helpers, but seeding and API surface appear incomplete/possibly conflicting with constraints based on the truncated diff.",
+  "missing_requirements": [
+    {
+      "id": "REQ-6",
+      "requirement": "Seed at least 5 sample garages with realistic addresses and at least 3 services each, available immediately after deployment.",
+      "reason": "The diff shows only 2 seeded garages, each with only 2 services.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Backend exposes methods to list/search garages, get garage by ID (including services), create booking, get booking by ID, and list bookings (scoped appropriately).",
+      "reason": "Frontend calls searchGaragesByLocation/getGarageDetails/createBooking/getBooking, but the diff does not show any implemented backend methods (beyond a truncated, partially-declared function) and does not show any list-bookings method at all. Because backend/main.mo is truncated, this cannot be confirmed as implemented.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Generated images exist under frontend/public/assets/generated with the exact specified filenames.",
+      "reason": "The UI references the required filenames, but the diff summary does not show the images being added under frontend/public/assets/generated (two added files were omitted due to limits, but their paths are not provided), so presence cannot be verified from available evidence.",
+      "evidence": [
+        "frontend/src/components/AppLayout.tsx",
+        "frontend/src/pages/FindGaragesPage.tsx",
+        "frontend/src/pages/MyBookingsPage.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Backend function intended to fetch coordinates for a postcode (geocoding) / “external data request functions”.",
+      "reason": "BuildRequest explicitly forbids external maps/geocoding APIs and requires user-provided location input only; adding postcode->coordinates fetching implies geocoding functionality beyond the request and may violate constraints.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Internet Identity authentication wiring (provider in main.tsx and actor creation dependent on identity).",
+      "reason": "Authentication via Internet Identity is a non-goal unless explicitly added later; implementing it is extra beyond the stated requirements (though not strictly disallowed).",
+      "evidence": [
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Caffeine.ai attribution/footer referral link in the app layout.",
+      "reason": "Not requested in BuildRequest requirements or acceptance criteria.",
+      "evidence": [
+        "frontend/src/components/AppLayout.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.64,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AppLayout.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/distance.ts",
+    "frontend/src/lib/sessionBookings.ts",
+    "frontend/src/lib/time.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/BookServicePage.tsx",
+    "frontend/src/pages/BookingConfirmationPage.tsx",
+    "frontend/src/pages/FindGaragesPage.tsx",
+    "frontend/src/pages/GarageDetailsPage.tsx",
+    "frontend/src/pages/MyBookingsPage.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

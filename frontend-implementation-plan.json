@@ -1,0 +1,227 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Garage Guide: nearby garage discovery and service booking (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create the core UI shell with navigation and routes for Find Garages, Garage Details, Book Service, and My Bookings/Booking History (English-only UI).",
+      "acceptanceCriteria": [
+        "App has a coherent layout with a header/nav and distinct routes/views for Find Garages, Garage Details, Book Service, and My Bookings/Booking History.",
+        "All visible labels, buttons, validation messages, and empty states are in English.",
+        "Pages are reachable via navigation and/or deep links without UI dead-ends."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app router + top-level layout wiring for routes: Find Garages, Garage Details, Book Service, My Bookings, and Booking Confirmation; use a lightweight in-app router (no external maps/geolocation) and ensure deep links are handled (popstate). Use shadcn/ui components for navigation and layout styling; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create a shared UI shell with header/primary nav and a responsive content container used by all pages. Use shadcn/ui components (e.g., Button, Card) to ensure consistent layout primitives; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/FindGaragesPage.tsx",
+          "operation": "create",
+          "description": "Create the Find Garages page scaffold (English labels/empty states) and wire it to the router as the default route. Use shadcn/ui form inputs and buttons for consistent UI; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/GarageDetailsPage.tsx",
+          "operation": "create",
+          "description": "Create the Garage Details page scaffold and wire it to the router at a garage-specific route. Use shadcn/ui Card/typography components for information display; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/BookServicePage.tsx",
+          "operation": "create",
+          "description": "Create the Book Service page scaffold and wire it to the router so it can be entered from Garage Details and via deep link with the garage context. Use shadcn/ui form components; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/MyBookingsPage.tsx",
+          "operation": "create",
+          "description": "Create the My Bookings / Booking History page scaffold and wire it to the router. Use shadcn/ui components for list and empty state presentation; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/BookingConfirmationPage.tsx",
+          "operation": "create",
+          "description": "Create a Booking Confirmation view and wire it to the router for post-submit navigation; ensure it is reachable via deep link by booking reference/ID. Use shadcn/ui components for callouts and summaries; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement garage discovery via user-provided location and optional query, showing sorted results and English empty states.",
+      "acceptanceCriteria": [
+        "Find Garages page includes inputs for location (either city/postcode or lat/long) and an optional text search.",
+        "Submitting the search loads a list of garages with name, address, and distance (when coordinates are provided).",
+        "Results are sorted nearest-first when coordinates are provided; otherwise sorted alphabetically by name.",
+        "If no garages match, show an English empty state explaining that no garages were found."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/FindGaragesPage.tsx",
+          "operation": "modify",
+          "description": "Implement the search form (city/postcode OR lat/long + optional text query), submit handling, and results rendering. Call the backend capability searchGaragesByLocation via the actor (React Query) and sort results per requirement (distance when coords provided, otherwise alphabetically). Use shadcn/ui Input/Button/Card components for the form and results list; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/distance.ts",
+          "operation": "create",
+          "description": "Add small frontend utilities to format distance values for display (e.g., meters/kilometers) and to support stable sorting/formatting logic used by the search results."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure clicking a garage search result navigates to the Garage Details route (deep link) without dead-ends, and that Find Garages remains reachable via navigation. Use shadcn/ui components for any shared link/button styling; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build a Garage Details view showing garage info and services, with a primary CTA to start a booking for that garage.",
+      "acceptanceCriteria": [
+        "Clicking a garage from search results navigates to a Garage Details view.",
+        "Garage Details displays: name, address, opening hours, and at least one contact field (phone or email) if present.",
+        "Garage Details displays a list of services with at least service name and price OR estimated duration.",
+        "A primary action (e.g., “Book a service”) navigates into the booking flow for the selected garage."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/GarageDetailsPage.tsx",
+          "operation": "modify",
+          "description": "Fetch and render garage details from the backend capability getGarageDetails (React Query), including key info and the services list. Add a primary 'Book a service' CTA (and/or per-service booking buttons) that navigates into the booking route with the selected garage/service context. Use shadcn/ui Card/Button/Badge components for readable service cards; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire route parameters and navigation helpers so Garage Details routes resolve correctly and can hand off to the Book Service route with the required context (garageId and optional serviceId)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement the booking flow (select service, enter details, validate, review, submit) and show a confirmation with booking reference.",
+      "acceptanceCriteria": [
+        "Booking form includes: selected garage, selected service, preferred date/time, vehicle details, contact details, and optional notes.",
+        "Client-side validation prevents submission with missing required fields and shows English validation messages.",
+        "Submitting creates a booking record in the backend and returns a booking reference/ID.",
+        "After submission, UI shows a confirmation screen including booking reference and summary details."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/BookServicePage.tsx",
+          "operation": "modify",
+          "description": "Implement booking flow UI: load garage details for context, service selection, form fields (preferred date/time, vehicle info, contact info, notes), a review step, and submit via backend capability createBooking (React Query mutation). Add client-side validation with clear English messages and disable submission until valid. Use shadcn/ui form components (Input, Textarea, Select, Button, Card) for consistent UI; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/BookingConfirmationPage.tsx",
+          "operation": "modify",
+          "description": "Render booking confirmation using the created booking reference/ID and summary data. Optionally fetch booking details from backend capability getBooking to ensure confirmation reflects persisted data. Use shadcn/ui callout/card styling for the reference display; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/time.ts",
+          "operation": "create",
+          "description": "Add frontend utilities for converting between HTML date/time inputs and the backend Time bigint representation (and formatting Time for display in English)."
+        },
+        {
+          "path": "frontend/src/lib/sessionBookings.ts",
+          "operation": "create",
+          "description": "Add a small local-storage/session helper for storing newly created booking IDs locally (to support unauthenticated booking history per session)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire navigation after successful booking submission to the Booking Confirmation route and provide a path from confirmation to My Bookings/Booking History."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add a bookings list view that shows previously created bookings and statuses, scoped to the current session when unauthenticated.",
+      "acceptanceCriteria": [
+        "User can open a My Bookings/Booking History page and see a list of created bookings with: booking reference, garage name, service, date/time, and status.",
+        "If there are no bookings, show an English empty state with a suggestion to book a service.",
+        "Bookings displayed match backend data (not hardcoded)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/MyBookingsPage.tsx",
+          "operation": "modify",
+          "description": "Implement booking history: read session-stored booking IDs (local storage helper) and fetch booking records from backend capability getBooking (React Query), then join with garage/service display names by fetching garage details as needed. Render a list showing booking reference/ID, garage name, service, preferred date/time, and status; include an English empty state suggesting booking a service. Use shadcn/ui Card/Badge components to display statuses; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/sessionBookings.ts",
+          "operation": "modify",
+          "description": "Expand the session booking helper to support listing, adding, and removing booking IDs safely (e.g., de-duplication) to keep the My Bookings list scoped to the current session."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure the My Bookings/Booking History route is reachable from global navigation and that deep links to booking confirmation/details do not create dead-ends."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Apply a distinct, consistent automotive/service visual theme (no blue/purple primary) with responsive layout.",
+      "acceptanceCriteria": [
+        "UI uses a consistent theme across all pages (buttons, forms, cards, headings).",
+        "Primary/brand colors are not blue/purple; theme feels automotive/service-oriented and professional.",
+        "Layout is responsive and usable on mobile and desktop."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles and theme tokens (CSS variables used by Tailwind/shadcn) for an automotive/service look: warm neutrals + charcoal with an orange/red accent (avoid blue/purple primary). Ensure typography, spacing, and base background/foreground are consistent across pages."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions (if needed) to support the chosen non-blue/purple brand palette and consistent radii/shadows aligned with the Garage Guide theme."
+        },
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Apply consistent responsive layout styling (header/nav + content container) and shared UI patterns across all pages using shadcn/ui components; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Add generated brand imagery assets and incorporate them into the UI (header/logo + hero/empty state), served as static frontend assets only.",
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated with the exact filenames specified in imageRequirements.required.",
+        "At least one generated image is visible in the app (e.g., top-left brand mark in header) and at least one is used on a landing/empty state/hero section.",
+        "No backend endpoints are added for serving images."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/garage-guide-logo.dim_512x192.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/garage-guide-logo.dim_512x192.png and reference it from the UI (static asset, no backend involvement)."
+        },
+        {
+          "path": "frontend/public/assets/generated/garage-guide-hero-illustration.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/garage-guide-hero-illustration.dim_1600x900.png and use it in an in-app hero and/or empty state (static asset, no backend involvement)."
+        },
+        {
+          "path": "frontend/public/assets/generated/garage-guide-pin-wrench-icon.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/garage-guide-pin-wrench-icon.dim_256x256.png and use it in secondary branding (e.g., section header or empty state icon)."
+        },
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Incorporate frontend/public/assets/generated/garage-guide-logo.dim_512x192.png into the header as the brand mark, ensuring it is visible across all routes."
+        },
+        {
+          "path": "frontend/src/pages/FindGaragesPage.tsx",
+          "operation": "modify",
+          "description": "Incorporate frontend/public/assets/generated/garage-guide-hero-illustration.dim_1600x900.png into the Find Garages page (hero area) and/or its English empty state; optionally use frontend/public/assets/generated/garage-guide-pin-wrench-icon.dim_256x256.png in the empty state. Use shadcn/ui components for consistent empty state layout; verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}
